@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';
+export default function CompareSlider({before,after}:{before:string;after:string}){const [split,setSplit]=useState(50);return <div className="compare-stage"><div className="compare-images"><img src={before} alt="处理前"/><img className="after" src={after} alt="处理后" style={{clipPath:`inset(0 0 0 ${split}%)`}}/><div className="compare-line" style={{left:`${split}%`}}><span>‹ ›</span></div><span className="before-label">原图</span><span className="after-label">修复后</span><input aria-label="拖动查看原图与修复结果" type="range" min="0" max="100" value={split} onChange={e=>setSplit(+e.target.value)}/></div></div>}

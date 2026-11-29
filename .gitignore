@@ -1,0 +1,9 @@
+node_modules/
+.next/
+dist/
+out/
+.static-build/
+_legacy-clearcanvas/
+.env*
+!.env.example
+*.tsbuildinfo
