@@ -66,9 +66,11 @@ REPLICATE_MODEL_VERSION=cdac78a1bec5b23c07fd29692fb70baa513ea403a39e643c48ec5eda
 
 ### 自动识别的实际边界
 
-LaMa 和离线算法都执行蒙版内修复，本身不提供水印检测。未配置检测器时，“自动识别”会明确提示先使用画笔，不会伪造自动去水印结果。配置 API Key 本身不会启用检测。
+离线模式内置浏览器内检测（`lib/auto-detect-core.ts`），不需要服务器：它分析文字边缘、近中性色与同行字符的高度/间距一致性，把疑似文字水印聚成候选区域并自动生成蒙版。
 
-如已有自己的水印检测服务，可设置：
+检测分两档：首次点击“自动识别”使用精确模式；没有结果时再次点击，提示会引导尝试宽松模式（适合白字叠在深色背景等高对比水印）。宽松模式可能选中树枝、纹理等非水印内容，界面会提示检查。整体仍属实验功能：单字母标记、图形 Logo、极低对比度水印可能漏检，结果需要人工确认后再修复。
+
+静态站点（GitHub Pages）使用这一浏览器内检测。运行带服务端的 Next.js 时，也可以通过 `MASK_DETECTOR_URL` 接入自己的检测服务；配置 API Key 本身不会启用服务器检测。
 
 ```dotenv
 MASK_DETECTOR_URL=https://your-trusted-detector.example/detect
@@ -112,7 +114,7 @@ npm run build:preview
 python3 -m http.server 8081 --directory dist
 ```
 
-打开 http://localhost:8081。静态预览只有浏览器离线修复，不提供 Next.js API。需要后端引擎时使用 `npm run dev` 或 `npm start`。
+打开 http://localhost:8081。静态预览提供浏览器离线修复与实验性自动识别，不提供 Next.js API。需要后端引擎时使用 `npm run dev` 或 `npm start`。
 
 ## GitHub Pages 部署
 
